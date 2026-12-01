@@ -51,7 +51,7 @@ class RecordingSnapshot(dict[str, object]):
         self._reads.add(key)
         return super().__getitem__(key)
 
-    def get(self, key: str, default: object = None) -> object:  # ty: ignore[invalid-method-override]  # why: dict.get's overloads narrow the default; runtime-identical
+    def get(self, key: str, default: object = None) -> object:  # ty: ignore[incompatible-method-override]  # why: dict.get's overloads narrow the default; runtime-identical
         self._reads.add(key)
         return super().get(key, default)
 
@@ -64,7 +64,7 @@ class RecordingSnapshot(dict[str, object]):
         self._reads.add(key)
         return super().setdefault(key, default)
 
-    def pop(self, key: str, default: object = _MISSING) -> object:  # ty: ignore[invalid-method-override]  # why: dict.pop's overloads narrow the default; runtime-identical
+    def pop(self, key: str, default: object = _MISSING) -> object:  # ty: ignore[incompatible-method-override]  # why: dict.pop's overloads narrow the default; runtime-identical
         self._reads.add(key)
         if default is _MISSING:
             return super().pop(key)
@@ -78,15 +78,15 @@ class RecordingSnapshot(dict[str, object]):
         self._whole()
         return super().__iter__()
 
-    def keys(self) -> KeysView[str]:  # ty: ignore[invalid-method-override]  # why: returns the real dict_keys view; the stub names the private class
+    def keys(self) -> KeysView[str]:  # ty: ignore[incompatible-method-override]  # why: returns the real dict_keys view; the stub names the private class
         self._whole()
         return super().keys()
 
-    def items(self) -> ItemsView[str, object]:  # ty: ignore[invalid-method-override]  # why: same as keys()
+    def items(self) -> ItemsView[str, object]:  # ty: ignore[incompatible-method-override]  # why: same as keys()
         self._whole()
         return super().items()
 
-    def values(self) -> ValuesView[object]:  # ty: ignore[invalid-method-override]  # why: same as keys()
+    def values(self) -> ValuesView[object]:  # ty: ignore[incompatible-method-override]  # why: same as keys()
         self._whole()
         return super().values()
 

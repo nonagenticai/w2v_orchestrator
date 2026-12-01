@@ -13,7 +13,7 @@ fall back to live resolution / the env tier, exactly as before P3.
 
 from __future__ import annotations
 
-from collections.abc import Iterator, Mapping
+from collections.abc import Generator, Mapping
 from contextlib import contextmanager
 from contextvars import ContextVar
 from dataclasses import dataclass, field
@@ -69,7 +69,7 @@ def bind_run_provider_slots(snapshot: Mapping[str, object]) -> None:
 @contextmanager
 def bound_existing_run_scope(
     snapshot: Mapping[str, object], *, run_id: str, stage: str | None
-) -> Iterator[None]:
+) -> Generator[None]:
     """Act AS an existing run for one block in REQUEST context, then restore.
 
     A request-context path that calls a provider on behalf of an EXISTING run (the

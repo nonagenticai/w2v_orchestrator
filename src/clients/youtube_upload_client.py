@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import contextlib
-from collections.abc import Awaitable, Callable, Iterator
+from collections.abc import Awaitable, Callable, Generator
 from contextvars import ContextVar
 from typing import Literal, cast
 from uuid import UUID
@@ -41,7 +41,7 @@ _operator_lane: ContextVar[bool] = ContextVar("youtube_upload_operator_lane", de
 
 
 @contextlib.contextmanager
-def _no_owner() -> Iterator[None]:
+def _no_owner() -> Generator[None]:
     """Suppress ``X-Owner-Tenant-Id`` (explicit AND ambient) for the wrapped call."""
     token = _operator_lane.set(True)
     try:
@@ -51,7 +51,7 @@ def _no_owner() -> Iterator[None]:
 
 
 @contextlib.contextmanager
-def _explicit_owner(owner_tenant_id: str | None) -> Iterator[None]:
+def _explicit_owner(owner_tenant_id: str | None) -> Generator[None]:
     """Bind ``owner_tenant_id`` for the wrapped call; a no-op when it is ``None``."""
     if owner_tenant_id is None:
         yield

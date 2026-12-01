@@ -51,7 +51,7 @@ from src.services.stages.shared.step_ledger import JsonValue, hash_inputs
 from src.services.stages.upstream import guarded
 
 if TYPE_CHECKING:
-    from collections.abc import Awaitable, Callable, Iterator
+    from collections.abc import Awaitable, Callable, Generator
 
     from src.services.runs.run_context import RunContext
 
@@ -329,7 +329,7 @@ class LLMScriptStageBase[I: StageInput, O: StageOutput](StageHandler[I, O]):
         return await super().run(raw_payload, ctx)
 
     @contextlib.contextmanager
-    def corrective_draw(self) -> Iterator[None]:
+    def corrective_draw(self) -> Generator[None]:
         """Run ``handle`` as a correction of a draw the caller already holds."""
         self._corrective = True
         try:

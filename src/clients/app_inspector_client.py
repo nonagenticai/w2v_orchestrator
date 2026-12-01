@@ -5,7 +5,7 @@ from __future__ import annotations
 import asyncio
 import logging
 import re
-from collections.abc import AsyncIterator, Mapping
+from collections.abc import AsyncGenerator, Mapping
 from contextlib import asynccontextmanager
 from contextvars import ContextVar
 
@@ -100,7 +100,7 @@ class DeviceFarmInspectionError(RuntimeError):
 
 
 @asynccontextmanager
-async def _guard_device_farm_secrets(secrets: tuple[str, ...]) -> AsyncIterator[None]:
+async def _guard_device_farm_secrets(secrets: tuple[str, ...]) -> AsyncGenerator[None]:
     """Sanitize every failure (raised AND logged) of a call that sent ``secrets``."""
     if not secrets:
         yield
