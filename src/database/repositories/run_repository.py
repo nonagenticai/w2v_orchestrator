@@ -290,9 +290,7 @@ class RunRepository:
 
     async def stage_statuses(
         self, run_id: UUID
-    ) -> Sequence[
-        Row[tuple[str, str, datetime.datetime | None, datetime.datetime | None, int, bool]]
-    ]:
+    ) -> Sequence[Row[str, str, datetime.datetime | None, datetime.datetime | None, int, bool]]:
         """Per-stage lifecycle state + degraded flag for the live-monitor poll.
 
         A PROJECTION, deliberately not ``StageOutputRepository.list_for_run``:

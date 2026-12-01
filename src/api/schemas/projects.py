@@ -119,7 +119,7 @@ class ShowcaseLine(AuthoredLine):
     model_config = _camel
     text: Annotated[str, Field(min_length=1)]
     seconds: Annotated[float, Field(ge=0)] = 0.0
-    clip_anchor: Literal["end", "auto"] | None = None
+    clip_anchor: Literal["end", "auto"] | None = None  # ty: ignore[incompatible-mutable-override]  # why: deliberate door-only narrowing; Pydantic validates construction and the OpenAPI enum is pinned by tests
     # A22/C6 timeline fields — TIGHTENED at the door only (overrides of inherited
     # fields, so the OpenAPI property order is unchanged). A negative floor/ceiling
     # or a zero/negative speaking rate is never a valid authored value.
