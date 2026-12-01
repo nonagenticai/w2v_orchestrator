@@ -41,7 +41,7 @@ from __future__ import annotations
 
 import logging
 import time
-from collections.abc import AsyncIterator
+from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 from contextvars import ContextVar
 
@@ -116,7 +116,7 @@ def phase_totals() -> dict[str, float]:
 
 
 @asynccontextmanager
-async def phase(name: str) -> AsyncIterator[None]:
+async def phase(name: str) -> AsyncGenerator[None]:
     """Mark the enclosed block as phase ``name``, logging entry and exit.
 
     Emits a line on entry and a line on exit carrying the elapsed seconds — on the

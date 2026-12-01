@@ -1630,7 +1630,7 @@ class DownstreamServiceSettings(_BaseDownstreamSettings):
     # out-of-cell call that needs it raises ``DownstreamCredentialMissingError``
     # at call time (src/clients/downstream_credential.py) — never a silent
     # unauthenticated send, never a fallback identity.
-    license_token: SecretStr | None = Field(
+    license_token: SecretStr | None = Field(  # ty: ignore[incompatible-attribute-override]  # why: w2v_common's base still types it str; SecretStr required after the 2026-08-04 CI-log leak
         default=None,
         validate_default=True,
         description=(

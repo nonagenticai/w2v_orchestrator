@@ -13,7 +13,7 @@ import asyncio
 import logging
 import os
 import time
-from collections.abc import AsyncIterator
+from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager, suppress
 from typing import TYPE_CHECKING
 
@@ -194,7 +194,7 @@ async def _cancel_lifespan_tasks(app: FastAPI, *names: str) -> None:
 
 
 @asynccontextmanager
-async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
     """Open DB engine + Redis client; close on shutdown."""
     # CI's export-openapi step runs `app.openapi()` against this image
     # without DB or Redis available — short-circuit so the import side-effect
@@ -258,7 +258,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         dispatcher = RunDispatcher(
             session_factory=app.state.session_factory,
             registry=get_registry(),
-            redis=app.state.redis,  # ty: ignore[invalid-argument-type]  # why: app.state.redis narrowed to Redis by the surrounding `if app.state.redis is not None` guard; ty doesn't carry state-attr narrowing across blocks
+            redis=app.state.redis,
         )
         app.state.dispatcher = dispatcher
         app.state.run_engine = RunEngine(

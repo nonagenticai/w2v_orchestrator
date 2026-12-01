@@ -26,7 +26,7 @@ import asyncio
 import base64
 import logging
 import os
-from collections.abc import AsyncIterator
+from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 from typing import ClassVar
 
@@ -169,7 +169,7 @@ class _NoBudget:
         """A transport error keeps the attempt-bounded retry path."""
 
     @asynccontextmanager
-    async def attempt(self) -> AsyncIterator[_AttemptTimeout]:
+    async def attempt(self) -> AsyncGenerator[_AttemptTimeout]:
         async with _synth_gate():
             yield httpx.USE_CLIENT_DEFAULT
 
@@ -208,7 +208,7 @@ class _CallBudget(_NoBudget):
             raise self._spent("synth did not finish within the call budget") from exc
 
     @asynccontextmanager
-    async def attempt(self) -> AsyncIterator[_AttemptTimeout]:
+    async def attempt(self) -> AsyncGenerator[_AttemptTimeout]:
         gate = _synth_gate()
         if self._remaining() <= 0:
             raise self._spent("no time left for another attempt")

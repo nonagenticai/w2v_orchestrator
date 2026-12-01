@@ -114,7 +114,7 @@ class RequestAuditRepository:
         since: datetime.datetime | None = None,
         until: datetime.datetime | None = None,
         min_status: int | None = None,
-    ) -> tuple[list[Row[Any]], int]:
+    ) -> tuple[list[Row[*tuple[Any, ...]]], int]:
         """Newest-first page of request-audit rows + the filtered total.
 
         All filters are optional and AND-ed; ``total`` reflects the same filters.

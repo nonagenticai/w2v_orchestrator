@@ -20,7 +20,7 @@ from __future__ import annotations
 
 import contextlib
 import logging
-from collections.abc import Iterator
+from collections.abc import Generator
 from contextvars import ContextVar
 
 import httpx
@@ -169,7 +169,7 @@ _service_scope_destination: ContextVar[str | None] = ContextVar(
 
 
 @contextlib.contextmanager
-def service_scope(destination: str) -> Iterator[None]:
+def service_scope(destination: str) -> Generator[None]:
     """Opt the wrapped call in to a ``scope=service`` cell token (tenant-less hops only).
 
     Same shape as ``youtube_upload_client._no_owner`` (a ContextVar lane bound

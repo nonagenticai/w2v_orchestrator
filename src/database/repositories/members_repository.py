@@ -169,7 +169,7 @@ class MembersRepository:
         search: str | None = None,
         sort: str = "last_seen",
         order: str = "desc",
-    ) -> tuple[list[Row[Any]], int]:
+    ) -> tuple[list[Row[*tuple[Any, ...]]], int]:
         """A page of the tenant's roster + total count, optionally searched/sorted.
 
         Filters (AND-ed): the tenant scope, plus an optional ``search`` that
@@ -246,7 +246,7 @@ class MembersRepository:
             .all()
         )
 
-    async def list_resolvable_memberships(self, subject_id: UUID) -> list[Row[Any]]:
+    async def list_resolvable_memberships(self, subject_id: UUID) -> list[Row[*tuple[Any, ...]]]:
         """``(tenant_id, role, last_seen_at)`` of every membership the request
         path may resolve to: ACTIVE, in a tenant that is not ``suspended``.
 

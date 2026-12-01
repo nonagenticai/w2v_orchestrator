@@ -65,7 +65,9 @@ class SlotUsage(TypedDict):
     units: dict[str, float]
 
 
-def _fold_slot_rows(rows: Sequence[Row[Any]]) -> list[SlotUsage]:
+def _fold_slot_rows(
+    rows: Sequence[Row[Any, Any, Any, Any, Any, Any, Any, Any]],
+) -> list[SlotUsage]:
     """``(slot, funding, unit_kind, calls, cost, in, out, units)`` groups → one entry
     per (slot, funding), with ``units`` keyed by unit kind. Cost-descending."""
     out: dict[tuple[str, str], SlotUsage] = {}
@@ -119,7 +121,7 @@ class AdminRepository:
             .subquery()
         )
 
-    async def list_tenants(self) -> list[Row[Any]]:
+    async def list_tenants(self) -> list[Row[*tuple[Any, ...]]]:
         """Every known tenant = registry rows FULL-JOIN project-bearing tenants,
         each with a per-tenant ``run_count`` + ``total_cost_usd`` rollup.
 
@@ -212,7 +214,7 @@ class AdminRepository:
             await self.session.execute(select(Tenant.licence_ref).where(Tenant.id == tenant_id))
         ).scalar_one_or_none()
 
-    async def get_tenant_summary(self, tenant_id: UUID) -> Row[Any]:
+    async def get_tenant_summary(self, tenant_id: UUID) -> Row[*tuple[Any, ...]]:
         """One tenant's list-shaped summary. Assumes a registry row exists
         (callers upsert first), LEFT-joining the project aggregate for counts."""
         # Per-tenant read: bind the GUC so RLS admits exactly this tenant's

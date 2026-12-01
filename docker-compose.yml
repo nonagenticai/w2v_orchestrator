@@ -3,7 +3,7 @@ services:
   # PostgreSQL Database
   # ============================================================================
   w2v_orchestrator_postgres:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     container_name: w2v_orchestrator_postgres
     environment:
       POSTGRES_USER: postgres
@@ -46,7 +46,7 @@ services:
   #  - Separate server => `docker compose down -v` on the app DB can never take
   #    the test DB's schema with it, and vice versa.
   w2v_orchestrator_test_postgres:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     container_name: w2v_orchestrator_test_postgres
     environment:
       # These are throwaway local-test credentials, not a secret. They match the

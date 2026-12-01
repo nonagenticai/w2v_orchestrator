@@ -264,14 +264,14 @@ ignore = [
 python-version = "3.14"
 
 [tool.ty.rules]
-unresolved-import = "error"
+import-not-found = "error"
 unresolved-reference = "error"
-unresolved-attribute = "error"
+missing-attribute = "error"
 possibly-unresolved-reference = "error"
 possibly-missing-attribute = "error"
 missing-argument = "error"
 invalid-argument-type = "error"
-invalid-return-type = "error"
+invalid-explicit-return = "error"
 
 [tool.bandit]
 targets = ["src"]

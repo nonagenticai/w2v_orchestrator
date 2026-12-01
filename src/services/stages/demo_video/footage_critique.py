@@ -19,7 +19,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from dataclasses import replace
-from typing import TYPE_CHECKING, ClassVar, cast
+from typing import TYPE_CHECKING, ClassVar
 
 from src.services.stages.base import SLOT_USE_OPTIONAL, SlotUse, StagePreconditionError
 from src.services.stages.demo_video.compile import DemoVideoCompileInput, DemoVideoCompileStage
@@ -72,7 +72,7 @@ class DemoVideoFootageCritiqueStage(FootageCritiqueStage):
     def base_plans(self, ctx: RunContext) -> list[Mapping[str, object]]:
         direction = ctx.prior_output("demo_video_footage_direction") or {}
         plans = direction.get("plans")
-        return cast("list[Mapping[str, object]]", list(plans)) if isinstance(plans, list) else []
+        return list(plans) if isinstance(plans, list) else []
 
     def shot_windows(self, ctx: RunContext) -> list[ShotWindow]:
         # The ordered spine (doctored/reconciled when those stages ran, else gen) and

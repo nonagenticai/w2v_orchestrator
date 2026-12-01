@@ -42,7 +42,7 @@ import asyncio
 import base64
 import logging
 import tempfile
-from collections.abc import Iterator
+from collections.abc import Generator
 from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
@@ -416,7 +416,7 @@ def _acg_payload(
 
 
 @contextmanager
-def _bench_pin(resolved: ResolvedSlot) -> Iterator[None]:
+def _bench_pin(resolved: ResolvedSlot) -> Generator[None]:
     """Make the bench's resolved slot look like a RUN pin for one call.
 
     The shared ACG helpers read the tenant's pin from the dispatch ContextVar

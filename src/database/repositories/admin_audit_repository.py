@@ -65,7 +65,7 @@ class AuditRepository:
         action: str | None = None,
         tenant_id: UUID | None = None,
         actor_subject_id: UUID | None = None,
-    ) -> tuple[list[Row[Any]], int]:
+    ) -> tuple[list[Row[*tuple[Any, ...]]], int]:
         """Newest-first page of audit rows + the total count, optionally filtered.
 
         Filters (all AND-ed, each optional): ``action`` exact match,
@@ -116,7 +116,7 @@ class AuditRepository:
         actor_kind: str | None = None,
         since: datetime | None = None,
         until: datetime | None = None,
-    ) -> list[Row[Any]]:
+    ) -> list[Row[*tuple[Any, ...]]]:
         """Newest-first keyset page of the audit rows whose TARGET is ``tenant_id``.
 
         Each row carries ``is_member`` (the actor is attributable to the tenant, see

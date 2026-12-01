@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import logging
 import sys
-from collections.abc import Iterator
+from collections.abc import Generator
 from contextlib import contextmanager
 from contextvars import ContextVar
 from datetime import UTC, datetime
@@ -45,7 +45,7 @@ def set_correlation_id(cid: str | None = None) -> str:
 
 
 @contextmanager
-def bound_correlation_id(cid: str) -> Iterator[str]:
+def bound_correlation_id(cid: str) -> Generator[str]:
     """Bind ``correlation_id_var`` to ``cid`` for the block, then restore it.
 
     The scoped form of ``set_correlation_id`` for run execution. The run

@@ -504,7 +504,12 @@ def _extract_epub(data: bytes, filename: str) -> ExtractedDocument:
     for item in list(book.get_items_of_type(ebooklib.ITEM_IMAGE))[:_MAX_IMAGE_CANDIDATES]:
         if len(images) >= MAX_IMAGES:
             break
-        kept = normalise_image(item.get_content())
+        content = item.get_content()
+        # ebooklib types get_content() as str | bytes; an ITEM_IMAGE payload is
+        # bytes at runtime — skip rather than encode a non-bytes payload.
+        if not isinstance(content, bytes):
+            continue
+        kept = normalise_image(content)
         if kept is not None:
             images.append(kept)
     return ExtractedDocument(text="\n\n".join(parts).strip(), images=images)
