@@ -31,7 +31,7 @@ import psycopg
 #: what CI sets and what tests/conftest.py used to read alone.
 PRECEDENCE = ("TEST_DATABASE_URL", "DATABASE_URL")
 
-EPHEMERAL_IMAGE = "postgres:18"
+EPHEMERAL_IMAGE = "postgres:19"
 #: Must end in ``_ci`` — see db_identity.TEST_DB_SUFFIXES. Matches CI's database.
 EPHEMERAL_DATABASE = "w2v_orchestrator_ci"
 EPHEMERAL_USER = "ci_test"
